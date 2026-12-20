@@ -1,388 +1,833 @@
 <!DOCTYPE html>
+
 <html lang="tr">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ceren'ime... ❤️</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --splash-bg-1: #16060d;
-      --splash-bg-2: #3a0f22;
-      --rose-bg-1: #ffe8f0;
-      --rose-bg-2: #ffd0e2;
-      --rose-bg-3: #f9b8d0;
-      --ink: #381524;
-      --muted: #7a465c;
-      --accent: #c93b6b;
-      --accent-dark: #9e264f;
-      --card-bg: rgba(255, 255, 255, 0.78);
-      --border: rgba(201, 59, 107, 0.22);
-    }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
 
-    body {
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      color: var(--ink);
-      min-height: 100vh;
-      background: radial-gradient(circle at top, var(--rose-bg-1), var(--rose-bg-2) 55%, var(--rose-bg-3));
-      overflow-x: hidden;
-    }
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    .lock-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: radial-gradient(circle at 50% 20%, var(--splash-bg-2), var(--splash-bg-1) 75%);
-      color: #fff5f8;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
+<title>Ceren'im ❤️</title>
 
-    .lock-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+<style>
 
-    .lock-card {
-      width: 100%;
-      max-width: 390px;
-      padding: 34px 28px;
-      border-radius: 26px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 204, 222, 0.24);
-      backdrop-filter: blur(14px);
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
+* {box-sizing:border-box;margin:0;padding:0}
 
-    .lock-card h1 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 2.2rem;
-      font-style: italic;
-      margin-bottom: 8px;
-    }
+html {scroll-behavior:smooth}
 
-    .lock-card p {
-      font-size: 0.92rem;
-      color: rgba(255, 232, 240, 0.82);
-      margin-bottom: 22px;
-    }
+body {
 
-    .lock-input {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 204, 222, 0.35);
-      background: rgba(0, 0, 0, 0.28);
-      color: #fff;
-      font-size: 1.1rem;
-      text-align: center;
-      letter-spacing: 0.35em;
-      outline: none;
-      margin-bottom: 12px;
-    }
+  font-family:Georgia,serif;
 
-    .btn {
-      width: 100%;
-      padding: 14px 18px;
-      border: 0;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.98rem;
-      cursor: pointer;
-    }
+  background:#18000e;
 
-    .lock-error {
-      min-height: 20px;
-      margin-top: 10px;
-      font-size: 0.86rem;
-      color: #ff9cb8;
-    }
+  color:#fff0f5;
 
-    .shake { animation: shake 0.32s ease; }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-7px); }
-      75% { transform: translateX(7px); }
-    }
+  overflow-x:hidden;
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 44px 18px 80px;
-    }
+}
 
-    .hero {
-      text-align: center;
-      margin-bottom: 34px;
-    }
+section {
 
-    .hero h1 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(2.4rem, 7vw, 4rem);
-      font-style: italic;
-      color: var(--accent-dark);
-    }
+  min-height:100vh;
 
-    .hero p {
-      color: var(--muted);
-      margin-top: 6px;
-    }
+  padding:85px 20px;
 
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(68px, 1fr));
-      gap: 10px;
-      max-width: 460px;
-      margin: 22px auto 0;
-    }
+  display:flex;
 
-    .cd-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 8px;
-    }
+  flex-direction:column;
 
-    .cd-num {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-    }
+  align-items:center;
 
-    .cd-lbl {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
+  justify-content:center;
 
-    .letter-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 28px 24px;
-      margin-bottom: 34px;
-      line-height: 1.8;
-      box-shadow: 0 14px 36px rgba(158, 38, 79, 0.08);
-    }
+  text-align:center;
 
-    .letter-card h2 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.9rem;
-      color: var(--accent-dark);
-      margin-bottom: 10px;
-    }
+  position:relative;
 
-    .gallery-title {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 2rem;
-      color: var(--accent-dark);
-      text-align: center;
-      margin-bottom: 16px;
-    }
+}
 
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-      gap: 14px;
-    }
+.hero {
 
-    .photo-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
+  background:
 
-    .photo-card:hover { transform: translateY(-3px); }
+  radial-gradient(circle at center,#70002f 0%,#32001c 45%,#12000d 100%);
 
-    .photo-card img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      display: block;
-      background: #f5d3e0;
-    }
+}
 
-    .photo-caption {
-      padding: 10px 12px;
-      font-size: 0.85rem;
-      color: var(--ink);
-      text-align: center;
-    }
+h1 {
 
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      display: none;
-      place-items: center;
-      padding: 20px;
-      background: rgba(15, 4, 9, 0.88);
-    }
+  font-size:clamp(38px,8vw,72px);
 
-    .lightbox.open { display: grid; }
+  color:#ffc0d5;
 
-    .lightbox img {
-      max-width: 100%;
-      max-height: 82vh;
-      border-radius: 18px;
-    }
+  text-shadow:0 0 25px #ff4387;
 
-    .lightbox-close {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 0;
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
-      font-size: 1.4rem;
-      cursor: pointer;
-    }
-  </style>
+  margin:20px 0;
+
+}
+
+h2 {
+
+  font-size:clamp(27px,5vw,40px);
+
+  color:#ffacc9;
+
+  margin-bottom:25px;
+
+}
+
+h3 {color:#ffbad1;margin:15px}
+
+p {
+
+  font-size:18px;
+
+  line-height:1.9;
+
+  max-width:700px;
+
+  margin:12px auto;
+
+}
+
+.small {
+
+  font-size:14px;
+
+  color:#e9a9c0;
+
+  letter-spacing:3px;
+
+}
+
+button {
+
+  background:linear-gradient(135deg,#ff397d,#a80049);
+
+  border:1px solid #ffb1ca;
+
+  color:white;
+
+  padding:16px 28px;
+
+  border-radius:35px;
+
+  font-size:17px;
+
+  cursor:pointer;
+
+  margin:15px 5px;
+
+  box-shadow:0 0 20px #ff397d55;
+
+  transition:.3s;
+
+}
+
+button:hover {transform:scale(1.07)}
+
+.card {
+
+  background:#ffffff0c;
+
+  border:1px solid #ffacc955;
+
+  border-radius:25px;
+
+  padding:35px 25px;
+
+  width:min(100%,700px);
+
+  margin:20px auto;
+
+  box-shadow:0 0 35px #ff397d12;
+
+}
+
+.heart {
+
+  font-size:75px;
+
+  animation:beat 1.2s infinite;
+
+}
+
+@keyframes beat {
+
+  50% {transform:scale(1.2)}
+
+}
+
+.hidden {display:none}
+
+.reveal {
+
+  animation:appear 1s ease;
+
+}
+
+@keyframes appear {
+
+  from {opacity:0;transform:translateY(25px)}
+
+  to {opacity:1;transform:translateY(0)}
+
+}
+
+.divider {
+
+  width:100px;
+
+  height:2px;
+
+  background:#ff80ac;
+
+  margin:30px auto;
+
+  box-shadow:0 0 15px #ff80ac;
+
+}
+
+.gifts {
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+  gap:15px;
+
+  width:min(100%,700px);
+
+}
+
+.gift {
+
+  background:#5a092d;
+
+  border:1px solid #ff9fbd;
+
+  border-radius:20px;
+
+  padding:30px 10px;
+
+  cursor:pointer;
+
+  font-size:45px;
+
+  transition:.3s;
+
+}
+
+.gift:hover {transform:translateY(-8px)}
+
+.gift p {font-size:15px}
+
+.gallery {
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+
+  gap:12px;
+
+  margin-top:25px;
+
+}
+
+.gallery img {
+
+  width:100%;
+
+  height:220px;
+
+  object-fit:cover;
+
+  border-radius:15px;
+
+  border:2px solid #ff9cbe;
+
+}
+
+.timeline {
+
+  border-left:2px solid #ff80ac;
+
+  padding-left:25px;
+
+  text-align:left;
+
+  margin:25px auto;
+
+  max-width:500px;
+
+}
+
+.timeline div {margin:30px 0}
+
+.cake {font-size:100px}
+
+footer {
+
+  padding:60px 20px;
+
+  text-align:center;
+
+  background:#100009;
+
+}
+
+.floating {
+
+  position:fixed;
+
+  bottom:-30px;
+
+  pointer-events:none;
+
+  z-index:10;
+
+  animation:up 7s linear forwards;
+
+}
+
+@keyframes up {
+
+  to {transform:translateY(-110vh) rotate(360deg);opacity:0}
+
+}
+
+#letter {
+
+  white-space:pre-line;
+
+  text-align:left;
+
+}
+
+</style>
+
 </head>
+
 <body>
-  <div class="lock-screen" id="lockScreen">
-    <form class="lock-card" id="lockForm">
-      <h1>Ceren'ime</h1>
-      <p>Bu sayfa sana özel. Açmak için şifreyi gir.</p>
-      <input class="lock-input" id="unlockInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" required />
-      <button class="btn" type="submit">Zarfı Aç</button>
-      <div class="lock-error" id="lockError"></div>
-    </form>
+
+<!-- AÇILIŞ -->
+
+<section class="hero">
+
+  <div class="heart">❤️</div>
+
+  <p class="small">BUGÜN DÜNYANIN EN GÜZEL GÜNÜ</p>
+
+  <h1>Ceren'im...</h1>
+
+  <h2>İyi ki doğdun canım eşim! 🌹</h2>
+
+  <p>
+
+    Bu sayfa sıradan bir internet sitesi değil.
+
+    Bu sayfa benim sana olan sevgimin küçük bir parçası.
+
+    Bugün her şey senin için, sevgilim.
+
+  </p>
+
+  <button onclick="document.getElementById('welcome').scrollIntoView()">
+
+    Benim için hazır mısın? 💌
+
+  </button>
+
+</section>
+
+<!-- KARŞILAMA -->
+
+<section id="welcome">
+
+  <div class="card">
+
+    <div class="heart">💗</div>
+
+    <h2>Hoş geldin bir tanem</h2>
+
+    <p>
+
+      Canım Ceren'im...
+
+      Bugün senin doğum günün.
+
+      Ama aslında bugün benim de kutlama günüm.
+
+      Çünkü hayatımda senin gibi güzel bir insan olduğu
+
+      için kendimi dünyanın en şanslı insanı hissediyorum.
+
+      Sen benim sevgilim, hayat arkadaşım,
+
+      canım eşim ve en güzel hikâyemsin.
+
+      İyi ki doğdun aşkım.
+
+      İyi ki yollarımız kesişmiş.
+
+    </p>
+
   </div>
 
-  <main class="container">
-    <section class="hero">
-      <h1>İyi ki Doğdun Ceren</h1>
-      <p>Birlikte biriktirdiğimiz en güzel anlar</p>
-      <div class="countdown" id="countdown">
-        <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Gün</div></div>
-        <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Saat</div></div>
-        <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Dakika</div></div>
-        <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Saniye</div></div>
-      </div>
-    </section>
+</section>
 
-    <section class="letter-card">
-      <h2>Sana Notum</h2>
+<!-- AŞK HİKÂYESİ -->
+
+<section>
+
+  <h2>Bizim Hikâyemiz 💍</h2>
+
+  <p>
+
+    Bazı insanlar hayatımıza gelir ve her şeyi değiştirir.
+
+    Sen benim hayatıma gelen en güzel değişikliksin.
+
+  </p>
+
+  <div class="card timeline">
+
+    <div>
+
+      <h3>❤️ İlk karşılaşmamız</h3>
+
+      <p>O gün belki de hayatımın en güzel hikâyesinin başladığını bilmiyordum.</p>
+
+    </div>
+
+    <div>
+
+      <h3>💕 Birbirimize alışmamız</h3>
+
+      <p>Günler geçtikçe sen benim en güzel alışkanlığım oldun.</p>
+
+    </div>
+
+    <div>
+
+      <h3>💍 Bir ömürlük sözümüz</h3>
+
+      <p>Artık sadece sevgilim değil, hayatımı paylaşacağım eşim oldun.</p>
+
+    </div>
+
+    <div>
+
+      <h3>♾️ Bundan sonrası</h3>
+
+      <p>Henüz yaşamadığımız binlerce güzel anı bizi bekliyor canım eşim.</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- GİZLİ SÜRPRİZLER -->
+
+<section>
+
+  <h2>Sana 3 Küçük Sürprizim Var 🎁</h2>
+
+  <p>
+
+    Bakalım hangi kutuda hangi mesaj seni bekliyor sevgilim?
+
+    Hepsini açmayı unutma!
+
+  </p>
+
+  <div class="gifts">
+
+    <div class="gift" onclick="gift(1)">
+
+      🎁
+
+      <p>Birinci sürpriz</p>
+
+    </div>
+
+    <div class="gift" onclick="gift(2)">
+
+      🎀
+
+      <p>İkinci sürpriz</p>
+
+    </div>
+
+    <div class="gift" onclick="gift(3)">
+
+      💝
+
+      <p>Üçüncü sürpriz</p>
+
+    </div>
+
+  </div>
+
+  <div class="card hidden" id="giftResult">
+
+    <h2 id="giftTitle"></h2>
+
+    <p id="giftText"></p>
+
+  </div>
+
+</section>
+
+<!-- FOTOĞRAFLAR -->
+
+<section>
+
+  <h2>En Güzel Anılarımız 📸</h2>
+
+  <p>
+
+    Birlikte çekildiğimiz her fotoğraf,
+
+    benim için saklamak istediğim bir ömür demek.
+
+  </p>
+
+  <div class="card">
+
+    <div class="gallery">
+
+      <img src="foto1.jpg" alt="Birlikte anımız">
+
+      <img src="foto2.jpg" alt="Birlikte anımız">
+
+      <img src="foto3.jpg" alt="Birlikte anımız">
+
+      <img src="foto4.jpg" alt="Birlikte anımız">
+
+    </div>
+
+    <p>
+
+      Her baktığımda yeniden gülümsediğim
+
+      nice anılarımız olsun canım eşim. ❤️
+
+    </p>
+
+  </div>
+
+</section>
+
+<!-- SORU -->
+
+<section>
+
+  <div class="card">
+
+    <h2>Sana Bir Sorum Var... 🥹</h2>
+
+    <div class="heart">💍</div>
+
+    <p>
+
+      Ceren'im, benimle birlikte daha nice doğum günlerini,
+
+      nice güzel sabahları ve nice hayalleri paylaşmaya
+
+      var mısın?
+
+    </p>
+
+    <button onclick="answer()">EVET, HER ZAMAN! ❤️</button>
+
+    <div id="answer" class="hidden">
+
+      <h2>O zaman sözleşme tamam! 🥰</h2>
+
       <p>
-        Hayatıma kattığın her gülüş, her sabır ve her an için teşekkür ederim. Yeni yaşında da
-        gözlerinin içi hep böyle parlasın; yan yana daha nice güzel günümüz olsun.
+
+        Ben de sana söz veriyorum sevgilim.
+
+        Her yeni yaşında yanında olacağım.
+
+        Gülüşüne ortak, üzüntüne yoldaş olacağım.
+
+        Seni her geçen gün daha çok seveceğim.
+
       </p>
-    </section>
 
-    <h2 class="gallery-title">Anı Albümü</h2>
-    <section class="gallery" id="gallery"></section>
-  </main>
+    </div>
 
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Kapat">×</button>
-    <img id="lightboxImg" alt="" />
   </div>
 
-  <script>
-    const PASSCODE = "0215";
-    const TARGET_DATE = new Date("2027-02-15T00:00:00+03:00").getTime();
+</section>
 
-    const photos = [
-      { src: "1000032633.jpeg", caption: "Anı 1" },
-      { src: "1000032942.jpeg", caption: "Anı 2" },
-      { src: "1000034387.jpeg", caption: "Anı 3" },
-      { src: "IMG_0214.jpeg", caption: "Anı 4" },
-      { src: "IMG_1133.jpeg", caption: "Anı 5" },
-      { src: "IMG_4968.jpeg", caption: "Anı 6" },
-      { src: "IMG_5593.jpeg", caption: "Anı 7" },
-      { src: "IMG_5620.jpeg", caption: "Anı 8" },
-      { src: "72996BA3-921A-443B-A72C-95981.jpeg", caption: "Anı 9" },
-      { src: "975c9698-690f-49bc-a2e2-8095ae.jpeg", caption: "Anı 10" }
-    ];
+<!-- PASTA -->
 
-    const lockScreen = document.getElementById("lockScreen");
-    const lockForm = document.getElementById("lockForm");
-    const unlockInput = document.getElementById("unlockInput");
-    const lockError = document.getElementById("lockError");
-    const lockCard = document.querySelector(".lock-card");
+<section>
 
-    if (sessionStorage.getItem("ceren_unlocked") === "1") {
-      lockScreen.classList.add("hidden");
-    }
+  <h2>Şimdi Bir Dilek Tut Aşkım 🎂</h2>
 
-    lockForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (unlockInput.value.trim() === PASSCODE) {
-        sessionStorage.setItem("ceren_unlocked", "1");
-        lockScreen.classList.add("hidden");
-        lockError.textContent = "";
-      } else {
-        lockError.textContent = "Şifre yanlış, tekrar dene.";
-        lockCard.classList.remove("shake");
-        void lockCard.offsetWidth;
-        lockCard.classList.add("shake");
-        unlockInput.value = "";
-      }
-    });
+  <div class="cake">🎂</div>
 
-    function updateCountdown() {
-      const diff = Math.max(0, TARGET_DATE - Date.now());
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
+  <p>
 
-      document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
-      document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
-      document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
-      document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    Gözlerini kapat, en güzel dileğini tut
 
-    const gallery = document.getElementById("gallery");
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
+    ve pastanın mumlarını söndür.
 
-    photos.forEach((item) => {
-      const card = document.createElement("article");
-      card.className = "photo-card";
+  </p>
 
-      const img = document.createElement("img");
-      img.src = item.src;
-      img.alt = item.caption;
-      img.loading = "lazy";
-      img.onerror = () => { card.style.display = "none"; };
+  <button onclick="blow()">Mumları Söndür 🕯️</button>
 
-      const cap = document.createElement("div");
-      cap.className = "photo-caption";
-      cap.textContent = item.caption;
+  <div id="cakeResult" class="hidden">
 
-      card.append(img, cap);
-      card.addEventListener("click", () => {
-        lightboxImg.src = item.src;
-        lightbox.classList.add("open");
-      });
-      gallery.appendChild(card);
-    });
+    <div class="heart">✨❤️✨</div>
 
-    document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) lightbox.classList.remove("open");
-    });
-  </script>
-</body>
-</html>
+    <h2>Dileğin kabul olsun canım eşim!</h2>
+
+    <p>Benim en güzel dileğim zaten sensin. 💗</p>
+
+  </div>
+
+</section>
+
+<!-- MEKTUP -->
+
+<section>
+
+  <h2>Sana Söylemek İstediklerim 💌</h2>
+
+  <div class="card">
+
+    <div class="heart">💌</div>
+
+    <p>
+
+      Sevgilim, bazen insanın içinden geçenleri
+
+      anlatmaya kelimeler yetmez ya...
+
+      İşte sana olan sevgimi anlatırken
+
+      tam olarak böyle hissediyorum.
+
+    </p>
+
+    <button onclick="openLetter()">Mektubunu Aç 💗</button>
+
+    <div id="letter" class="hidden reveal">
+
+      <div class="divider"></div>
+
+      <h2>Canım Ceren'im...</h2>
+
+      <p>
+
+Güzel eşim, sevgilim, bir tanem...
+
+Bugün senin doğum günün ve ben bu özel günde
+
+sana kalbimden geçenleri anlatmak istiyorum.
+
+Hayatıma girdiğin günden beri birçok şey değişti.
+
+Artık geleceğe bakarken yalnızca kendimi değil,
+
+seni de düşünüyorum.
+
+Kuracağımız hayalleri, yaşayacağımız güzel günleri,
+
+birlikte güleceğimiz anları...
+
+Sen benim sadece eşim değilsin.
+
+Sen benim en yakın arkadaşım,
+
+dert ortağım, huzurum ve en güzel mutluluğumsun.
+
+Bazen seni ne kadar çok sevdiğimi anlatmak istiyorum
+
+ama hangi kelimeyi seçsem eksik kalıyor.
+
+Çünkü sen benim için birkaç güzel kelimeden
+
+çok daha fazlasısın.
+
+Canım eşim, yeni yaşında yüzünden gülümseme
+
+hiç eksik olmasın.
+
+Bütün hayallerin gerçek olsun.
+
+Hayat karşımıza ne çıkarırsa çıkarsın,
+
+biz birbirimizin elini hiç bırakmayalım.
+
+Seninle yaşlanmak, seninle yeni anılar biriktirmek,
+
+her sabah gözlerimi seninle aynı hayata açmak
+
+benim en güzel hayalim.
+
+İyi ki doğdun sevgilim.
+
+İyi ki benim Ceren'imsin.
+
+İyi ki benim eşimsin.
+
+Seni bugün dünden çok,
+
+yarın bugünden daha çok seveceğim.
+
+SENİ ÇOK SEVİYORUM CANIM EŞİM! ❤️
+
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SON -->
+
+<section class="hero">
+
+  <div class="heart">♾️</div>
+
+  <h1>Seni Seviyorum Ceren'im</h1>
+
+  <p>
+
+    Bu sayfanın sonuna geldik ama
+
+    bizim hikâyemizin sonu hiç gelmesin.
+
+    Birlikte nice yaşlara,
+
+    nice mutluluklara,
+
+    nice güzel yıllara sevgilim.
+
+  </p>
+
+  <div class="divider"></div>
+
+  <h2>İyi ki doğdun, iyi ki benimlesin. ❤️</h2>
+
+  <p>Sen benim en güzel tesadüfüm değil,
+
+  en güzel gerçeğimsin.</p>
+
+  <div class="heart">❤️</div>
+
+</section>
+
+<footer>
+
+  <h2>Daima senin... 💍</h2>
+
+  <p>Bu site biricik eşim Ceren'e özel hazırlanmıştır.</p>
+
+  <p>Sevgiyle, sonsuza kadar... ❤️</p>
+
+</footer>
+
+<script>
+
+const messages = {
+
+  1: {
+
+    title:"Birinci sürpriz: ❤️",
+
+    text:"Sana her baktığımda iyi ki diyorum. İyi ki seni tanımışım, iyi ki hayatımı seninle birleştirmişim. Sen benim en güzel şansımsın."
+
+  },
+
+  2: {
+
+    title:"İkinci sürpriz: 💍",
+
+    text:"Bir gün değil, bir ömür seninle olmak istiyorum. En güzel yaşlarım seninle geçsin. Sen benim evim, huzurum ve hayatımsın."
+
+  },
+
+  3: {
+
+    title:"Üçüncü sürpriz: 💗",
+
+    text:"Sana dünyadaki bütün çiçekleri veremem belki ama her gün kalbimde açan en güzel çiçek sen olacaksın. Seni çok seviyorum!"
+
+  }
+
+};
+
+function gift(number) {
+
+  document.getElementById("giftTitle").innerText =
+
+    messages[number].title;
+
+  document.getElementById("giftText").innerText =
+
+    messages[number].text;
+
+  const result = document.getElementById("giftResult");
+
+  result.classList.remove("hidden");
+
+  result.classList.add("reveal");
+
+}
+
+function answer() {
+
+  document.getElementById("answer").classList.remove("hidden");
+
+}
+
+function blow() {
+
+  document.getElementById("cakeResult").classList.remove("hidden");
+
+  document.querySelector(".cake").innerText = "🎂✨";
+
+  for(let i=0;i<20;i++) createHeart();
+
+}
+
+function openLetter() {
+
+  document.getElementById("letter").classList.remove("hidden");
+
+}
+
+function createHeart() {
+
+  const el = document.createElement("div");
+
+  el.className = "floating";
+
+  el.innerText = ["❤️","💕","💗","✨","🌹"][
+
+    Math.floor(Math.random()*5)
+
+  ];
+
+  el.style.left = Math.random()*100+"vw";
+
+  el.style.fontSize = (15+Math.random()*25)+"px";
+
+  document.body.appendChild(el);
+
+  setTimeout(()=>el.remove(),7000);
+
+}
+
+setInterval(createHeart,700);
