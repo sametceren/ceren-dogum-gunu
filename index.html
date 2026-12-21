@@ -1,4 +1,172 @@
-color: #fff;
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceren'ime... ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --splash-bg-1: #16060d;
+      --splash-bg-2: #3a0f22;
+      --rose-bg-1: #ffe8f0;
+      --rose-bg-2: #ffd0e2;
+      --rose-bg-3: #f9b8d0;
+      --ink: #381524;
+      --muted: #7a465c;
+      --accent: #c93b6b;
+      --accent-dark: #8f1d46;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --border: rgba(201, 59, 107, 0.22);
+      --shadow: 0 16px 40px rgba(92, 18, 46, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, var(--rose-bg-1), var(--rose-bg-2) 55%, var(--rose-bg-3));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Açılış Ekranı (Kilitli Zarf) */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #fff;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(196, 69, 118, 0.35), transparent 55%),
+        linear-gradient(165deg, var(--splash-bg-1), var(--splash-bg-2) 55%, #19070f);
+      transition: opacity 0.75s ease, visibility 0.75s ease;
+    }
+
+    #splashScreen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .seal-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 198, 218, 0.55);
+      background: radial-gradient(circle, rgba(168, 51, 95, 0.55), rgba(66, 15, 36, 0.7));
+      box-shadow: 0 0 36px rgba(226, 86, 138, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+      margin-bottom: 22px;
+    }
+
+    .splash-kicker {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255, 224, 235, 0.8);
+      margin-bottom: 8px;
+    }
+
+    .splash-title {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(50px, 12vw, 76px);
+      line-height: 1.05;
+      color: #fff4f8;
+      text-shadow: 0 6px 26px rgba(255, 120, 170, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .splash-sub {
+      max-width: 390px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 235, 242, 0.86);
+      margin-bottom: 20px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 380px;
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 200, 220, 0.24);
+      backdrop-filter: blur(8px);
+      margin-bottom: 18px;
+    }
+
+    .lock-status {
+      font-size: 12.5px;
+      color: #ffd6e5;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cd-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 10px 4px;
+    }
+
+    .cd-num {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .cd-lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 220, 234, 0.72);
+    }
+
+    .unlock-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .unlock-input {
+      width: 124px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 210, 226, 0.35);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      text-align: center;
+      font-size: 16px;
+      letter-spacing: 0.35em;
+      outline: none;
+    }
+
+    .unlock-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #d84b7d, #93224c);
+      color: #fff;
       font-weight: 600;
       cursor: pointer;
     }
@@ -7,7 +175,8 @@ color: #fff;
       min-height: 18px;
       margin-top: 8px;
       font-size: 12px;
-      colo
+      color: #ffc5d9;
+    }
 
     .open-btn {
       padding: 14px 34px;
@@ -69,6 +238,20 @@ color: #fff;
       100% { transform: translate3d(90px, 108vh, 0) rotate(420deg); }
     }
 
+    /* Patlayan Kalp / Konfeti Efektleri */
+    .burst-item {
+      position: fixed;
+      z-index: 1500;
+      pointer-events: none;
+      font-size: 22px;
+      animation: burstFly 1.15s ease-out forwards;
+    }
+
+    @keyframes burstFly {
+      0% { transform: translate(0, 0) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+    }
+
     /* Ana İçerik */
     #mainSite {
       position: relative;
@@ -91,12 +274,15 @@ color: #fff;
       padding: 9px 16px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
       color: var(--accent-dark);
       font-weight: 600;
       font-size: 13px;
       cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
+
+    .pill-btn:hover { background: #fff; transform: translateY(-1px); }
 
     header.hero {
       text-align: center;
@@ -163,6 +349,47 @@ color: #fff;
       text-align: center;
     }
 
+    /* Kalbe Dokun & Rastgele Aşk Notları */
+    .center-card {
+      text-align: center;
+    }
+
+    .heart-btn {
+      font-size: 68px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 8px 18px rgba(201, 59, 107, 0.35));
+    }
+
+    .heart-btn:hover { transform: scale(1.12); }
+    .heart-btn:active { transform: scale(0.94); }
+
+    .heart-msg {
+      min-height: 28px;
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .love-note-box {
+      margin: 14px auto 0;
+      max-width: 520px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px dashed var(--accent);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 60px;
+      display: grid;
+      place-items: center;
+    }
+
     /* Zaman Çizelgesi */
     .timeline {
       display: grid;
@@ -201,6 +428,7 @@ color: #fff;
       box-shadow: var(--shadow);
       aspect-ratio: 4 / 3;
       background: #ffe0ec;
+      cursor: zoom-in;
     }
 
     .gallery-frame img {
@@ -222,6 +450,28 @@ color: #fff;
       display: flex;
       justify-content: center;
       gap: 12px;
+    }
+
+    /* Fotoğraf Büyütme (Lightbox) */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(20, 4, 12, 0.9);
+      cursor: zoom-out;
+    }
+
+    #lightbox.active { display: flex; }
+
+    #lightbox img {
+      max-width: 94vw;
+      max-height: 88vh;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
     /* Ters Dönen Kartlar */
@@ -305,19 +555,95 @@ color: #fff;
       display: block;
     }
 
-    /* Pasta */
+    /* Gizli Mesaj (16022025) */
+    .secret-input-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .secret-input {
+      width: 170px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      text-align: center;
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      outline: none;
+    }
+
+    .secret-revealed {
+      display: none;
+      margin: 16px auto 0;
+      max-width: 560px;
+      padding: 18px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1.5px solid var(--accent);
+      color: var(--accent-dark);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .secret-revealed.show { display: block; }
+
+    /* Gelecekten Mektup */
+    .future-letter {
+      display: none;
+      margin-top: 14px;
+      padding: 20px;
+      border-radius: 18px;
+      background: #fff9fb;
+      border: 1px solid var(--border);
+      text-align: left;
+      line-height: 1.75;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .future-letter.open { display: block; }
+
+    /* Mini Quiz */
+    .quiz-options {
+      max-width: 480px;
+      margin: 12px auto 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .quiz-options button {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--accent-dark);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .quiz-options button:hover { background: #ffe3ec; }
+
+    /* Pasta & Gizli Hazine */
     .cake-box {
       text-align: center;
     }
 
-    .cake-emoji {
-      font-size: 84px;
+    .cake-emoji, .gift-emoji {
+      font-size: 80px;
       cursor: pointer;
       display: inline-block;
       transition: transform 0.25s ease;
+      user-select: none;
     }
 
-    .cake-emoji:hover { transform: scale(1.08); }
+    .cake-emoji:hover, .gift-emoji:hover { transform: scale(1.1); }
 
     /* Sürpriz Tıkla Gör */
     .secret-box {
@@ -455,6 +781,17 @@ color: #fff;
       </div>
     </header>
 
+    <!-- Kalbe Dokun & Rastgele Aşk Notları -->
+    <section class="block center-card">
+      <h2>Kalbe Dokun</h2>
+      <button type="button" class="heart-btn" id="bigHeartBtn" title="Kalbe dokun">❤️</button>
+      <div class="heart-msg" id="heartMsg"></div>
+      <div style="margin-top:18px;">
+        <button type="button" class="pill-btn" id="randomNoteBtn">💌 Rastgele Aşk Notu Göster</button>
+        <div class="love-note-box" id="loveNoteBox">Her dokunuşta sana özel küçük bir not...</div>
+      </div>
+    </section>
+
     <section class="block">
       <h2>Hikâyemizin Zaman Çizelgesi</h2>
       <div class="timeline">
@@ -469,7 +806,8 @@ color: #fff;
 
     <section class="block gallery-wrap">
       <h2>Anılarımız</h2>
-      <div class="gallery-frame">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Fotoğrafı büyütmek için üzerine dokunabilirsin 📸</p>
+      <div class="gallery-frame" id="galleryFrame">
         <img id="galleryImg" src="1000032633.jpeg" alt="Ceren ve Samet anısı" />
       </div>
       <p class="gallery-caption" id="galleryCaption"></p>
@@ -497,10 +835,50 @@ color: #fff;
       </div>
     </section>
 
+    <!-- Gizli Mesaj (16022025) -->
+    <section class="block center-card">
+      <h2>🔐 Gizli Mesaj</h2>
+      <p style="color:var(--muted);font-size:14px;">En özel günümüzün tarihini (GGAAYYYY) girerek açabilirsin.</p>
+      <div class="secret-input-row">
+        <input type="password" id="secretMsgInput" class="secret-input" inputmode="numeric" maxlength="8" placeholder="••••••••" />
+        <button type="button" class="pill-btn" id="secretMsgBtn">Kilidi Aç</button>
+      </div>
+      <div id="secretMsgFeedback" style="margin-top:8px;font-size:13px;color:var(--accent);"></div>
+      <div class="secret-revealed" id="secretMsgBox">
+        Birtanem, 16.02.2025 hayatımın en güzel dönüm noktasıydı. Seninle geçen her gün, iyi ki dediğim bir hikâyeye dönüştü. Seni her şeyden çok seviyorum! ❤️
+      </div>
+    </section>
+
+    <!-- Gelecekten Mektup -->
+    <section class="block center-card">
+      <h2>🥹 Gelecekten Mektup</h2>
+      <button type="button" class="pill-btn" id="futureLetterBtn">Mektubu Aç / Kapat</button>
+      <div class="future-letter" id="futureLetterBox">
+        <strong>Gelecekteki Eşime, Ceren'ime...</strong><br /><br />
+        Yıllar sonra bu satırları tekrar okuduğumuzda bile elini ilk günkü heyecanla tutuyor olacağım. Evimizin neşesi, en güzel kahkahalarımın sebebi ve ömür boyu yol arkadaşım olduğun için sana sonsuz teşekkür ederim. İyi ki varsın, iyi ki benimlesin.
+        <br /><br /><em>— Her zaman senin olan Samet</em>
+      </div>
+    </section>
+
+    <!-- Mini Quiz -->
+    <section class="block center-card">
+      <h2>❓ Küçük Bir Sürpriz Testi</h2>
+      <p id="quizQuestion" style="font-weight:600;color:var(--ink);margin-top:6px;"></p>
+      <div class="quiz-options" id="quizOptions"></div>
+      <p id="quizResult" style="margin-top:12px;font-weight:700;color:var(--accent-dark);"></p>
+    </section>
+
+    <!-- Doğum Günü Pastası & Gizli Hazine -->
     <section class="block cake-box">
       <h2>Doğum Günü Pastası</h2>
       <div class="cake-emoji" id="cakeBtn" title="Pastaya tıkla">🎂</div>
       <p id="cakeText" style="margin-top:10px;color:var(--muted);">Mumları üflemek için pastaya tıkla!</p>
+    </section>
+
+    <section class="block cake-box">
+      <h2>🎁 Gizli Hazine</h2>
+      <div class="gift-emoji" id="giftBtn" title="Hediye kutusuna tıkla">🎁</div>
+      <p id="giftText" style="margin-top:10px;color:var(--muted);">Sürpriz hediyeyi açmak için kutuya dokun!</p>
     </section>
 
     <section class="block">
@@ -515,6 +893,11 @@ color: #fff;
       <p class="final-quote">"Ceren'im, bu sayfa bitti ama sana olan sevgim hiçbir zaman bitmeyecek." ❤️</p>
     </section>
   </main>
+
+  <!-- Fotoğraf Büyütme Lightbox -->
+  <div id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="Büyük fotoğraf" />
+  </div>
 
   <!-- Tam Ekran Evren Modalı -->
   <div id="universeModal" aria-hidden="true">
@@ -531,7 +914,29 @@ color: #fff;
   <script>
     (function () {
       const EARLY_CODE = "0215";
+      const SECRET_MSG_CODE = "16022025";
       let isUnlocked = false;
+
+      // Kalp & Konfeti Patlatma Yardımcı Fonksiyonu
+      function spawnBurst(originEl, symbols, count = 18) {
+        const rect = originEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("span");
+          el.className = "burst-item";
+          el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 70 + Math.random() * 140;
+          el.style.left = cx + "px";
+          el.style.top = cy + "px";
+          el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+          el.style.setProperty("--dy", Math.sin(angle) * dist - 40 + "px");
+          el.style.setProperty("--rot", (Math.random() * 360 - 180) + "deg");
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1200);
+        }
+      }
 
       function getNextJan2Midnight() {
         const now = new Date();
@@ -668,7 +1073,31 @@ color: #fff;
         document.getElementById("cntSecs").textContent = Math.floor((diff / 1000) % 60);
       }
 
-      // Galeri
+      // Kalbe Dokun & Rastgele Aşk Notları
+      const bigHeartBtn = document.getElementById("bigHeartBtn");
+      const heartMsg = document.getElementById("heartMsg");
+      bigHeartBtn.addEventListener("click", () => {
+        heartMsg.textContent = "SENİ ÇOK SEVİYORUM CEREN'İM! ❤️";
+        spawnBurst(bigHeartBtn, ["❤️", "💖", "💗", "💕", "✨"], 22);
+      });
+
+      const loveNotes = [
+        "Gülüşün, günümün en güzel haberi.",
+        "İyi ki yollarımız 16.02.2025'te kesişmiş.",
+        "Seninle her yer ev gibi, her an bayram gibi.",
+        "Kalbim en çok senin yanında huzurlu.",
+        "Bir ömür değil, bin ömür olsa yine seni seçerdim.",
+        "Gözlerine her baktığımda yeniden âşık oluyorum."
+      ];
+      let lastNoteIdx = -1;
+      document.getElementById("randomNoteBtn").addEventListener("click", () => {
+        let idx = Math.floor(Math.random() * loveNotes.length);
+        if (idx === lastNoteIdx) idx = (idx + 1) % loveNotes.length;
+        lastNoteIdx = idx;
+        document.getElementById("loveNoteBox").textContent = "“" + loveNotes[idx] + "”";
+      });
+
+      // Galeri + Büyütme (Lightbox)
       const photos = [
         { src: "1000032633.jpeg", caption: "" },
         { src: "1000032942.jpeg", caption: "" },
@@ -685,6 +1114,8 @@ color: #fff;
       let photoIdx = 0;
       const galleryImg = document.getElementById("galleryImg");
       const galleryCaption = document.getElementById("galleryCaption");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
 
       function renderPhoto() {
         const item = photos[photoIdx];
@@ -701,17 +1132,93 @@ color: #fff;
         photoIdx = (photoIdx + 1) % photos.length;
         renderPhoto();
       });
+      document.getElementById("galleryFrame").addEventListener("click", () => {
+        lightboxImg.src = galleryImg.src;
+        lightbox.classList.add("active");
+      });
+      lightbox.addEventListener("click", () => lightbox.classList.remove("active"));
       renderPhoto();
 
-      // Kartlar & Zarflar & Pasta
+      // Kartlar & Zarflar
       document.querySelectorAll(".flip-card").forEach((c) => c.addEventListener("click", () => c.classList.toggle("flipped")));
       document.querySelectorAll(".letter-btn").forEach((b) => b.addEventListener("click", () => b.classList.toggle("open")));
 
+      // Gizli Mesaj (16022025)
+      const secretMsgInput = document.getElementById("secretMsgInput");
+      const secretMsgFeedback = document.getElementById("secretMsgFeedback");
+      const secretMsgBox = document.getElementById("secretMsgBox");
+      function checkSecretMsg() {
+        if ((secretMsgInput.value || "").trim() === SECRET_MSG_CODE) {
+          secretMsgBox.classList.add("show");
+          secretMsgFeedback.textContent = "Şifre doğru birtanem! 💖";
+          spawnBurst(secretMsgBox, ["💌", "❤️", "✨"], 16);
+        } else {
+          secretMsgFeedback.textContent = "İpucu: Tanıştığımız günün tarihi (16022025) 😉";
+        }
+      }
+      document.getElementById("secretMsgBtn").addEventListener("click", checkSecretMsg);
+      secretMsgInput.addEventListener("keydown", (e) => { if (e.key === "Enter") checkSecretMsg(); });
+
+      // Gelecekten Mektup
+      document.getElementById("futureLetterBtn").addEventListener("click", () => {
+        document.getElementById("futureLetterBox").classList.toggle("open");
+      });
+
+      // Küçük Sürpriz Testi
+      const quizData = [
+        { q: "Hayatımın en güzel gününün tarihi hangisi?", options: ["16.02.2025", "01.01.2025", "14.02.2025"], answer: 0 },
+        { q: "Bu sitedeki en güzel kişi kim?", options: ["Tabii ki Ceren'im 💖", "Başka seçenek yok!", "İkisi de aynı kişi: Ceren"], answer: -1 },
+        { q: "Seni ne kadar seviyorum?", options: ["Çok", "Sonsuza kadar ve daha fazla", "Tarif edilemeyecek kadar"], answer: -1 }
+      ];
+      let currentQuiz = 0;
+      function loadQuiz() {
+        const qEl = document.getElementById("quizQuestion");
+        const optEl = document.getElementById("quizOptions");
+        const resEl = document.getElementById("quizResult");
+        optEl.innerHTML = "";
+        if (currentQuiz >= quizData.length) {
+          qEl.textContent = "Tüm soruları bildin aşkım! 🎉";
+          resEl.textContent = "Ödülün: Ömrümün sonuna kadar kocaman bir sarılma ve sonsuz sevgi! ❤️";
+          spawnBurst(resEl, ["🎉", "🎊", "❤️", "💖", "✨"], 28);
+          return;
+        }
+        const item = quizData[currentQuiz];
+        qEl.textContent = item.q;
+        item.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.textContent = opt;
+          btn.onclick = () => {
+            if (item.answer === -1 || i === item.answer) {
+              resEl.textContent = "Doğru bildin güzelim! 💖";
+              spawnBurst(btn, ["❤️", "✨", "🎉"], 14);
+              currentQuiz++;
+              setTimeout(() => { resEl.textContent = ""; loadQuiz(); }, 850);
+            } else {
+              resEl.textContent = "Hadi ama, bunu biliyorsun 😉 Tekrar dene!";
+            }
+          };
+          optEl.appendChild(btn);
+        });
+      }
+      loadQuiz();
+
+      // Pasta & Gizli Hazine
       let blown = false;
       document.getElementById("cakeBtn").addEventListener("click", (e) => {
         blown = !blown;
         e.currentTarget.textContent = blown ? "🎉" : "🎂";
         document.getElementById("cakeText").textContent = blown ? "Dileğin kabul olsun Ceren'im! ❤️" : "Mumları üflemek için pastaya tıkla!";
+        if (blown) spawnBurst(e.currentTarget, ["🎉", "🎊", "✨", "❤️"], 24);
+      });
+
+      let giftOpened = false;
+      document.getElementById("giftBtn").addEventListener("click", (e) => {
+        giftOpened = !giftOpened;
+        e.currentTarget.textContent = giftOpened ? "💎" : "🎁";
+        document.getElementById("giftText").textContent = giftOpened
+          ? "En büyük hazinem sensin Ceren'im! Ömrün boyunca hep mutlu ol. ❤️"
+          : "Sürpriz hediyeyi açmak için kutuya dokun!";
+        if (giftOpened) spawnBurst(e.currentTarget, ["💎", "💖", "🎉", "✨"], 24);
       });
 
       // Evren Modalı
@@ -764,3 +1271,7 @@ color: #fff;
       updateCounter();
       setInterval(updateLockCountdown, 1000);
       setInterval(updateCounter, 1000);
+    })();
+  </script>
+</body>
+</html>
