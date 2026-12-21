@@ -1,831 +1,939 @@
 <!DOCTYPE html>
-
 <html lang="tr">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Ceren'im ❤️</title>
-
-<style>
-
-* {box-sizing:border-box;margin:0;padding:0}
-
-html {scroll-behavior:smooth}
-
-body {
-
-  font-family:Georgia,serif;
-
-  background:#18000e;
-
-  color:#fff0f5;
-
-  overflow-x:hidden;
-
-}
-
-section {
-
-  min-height:100vh;
-
-  padding:85px 20px;
-
-  display:flex;
-
-  flex-direction:column;
-
-  align-items:center;
-
-  justify-content:center;
-
-  text-align:center;
-
-  position:relative;
-
-}
-
-.hero {
-
-  background:
-
-  radial-gradient(circle at center,#70002f 0%,#32001c 45%,#12000d 100%);
-
-}
-
-h1 {
-
-  font-size:clamp(38px,8vw,72px);
-
-  color:#ffc0d5;
-
-  text-shadow:0 0 25px #ff4387;
-
-  margin:20px 0;
-
-}
-
-h2 {
-
-  font-size:clamp(27px,5vw,40px);
-
-  color:#ffacc9;
-
-  margin-bottom:25px;
-
-}
-
-h3 {color:#ffbad1;margin:15px}
-
-p {
-
-  font-size:18px;
-
-  line-height:1.9;
-
-  max-width:700px;
-
-  margin:12px auto;
-
-}
-
-.small {
-
-  font-size:14px;
-
-  color:#e9a9c0;
-
-  letter-spacing:3px;
-
-}
-
-button {
-
-  background:linear-gradient(135deg,#ff397d,#a80049);
-
-  border:1px solid #ffb1ca;
-
-  color:white;
-
-  padding:16px 28px;
-
-  border-radius:35px;
-
-  font-size:17px;
-
-  cursor:pointer;
-
-  margin:15px 5px;
-
-  box-shadow:0 0 20px #ff397d55;
-
-  transition:.3s;
-
-}
-
-button:hover {transform:scale(1.07)}
-
-.card {
-
-  background:#ffffff0c;
-
-  border:1px solid #ffacc955;
-
-  border-radius:25px;
-
-  padding:35px 25px;
-
-  width:min(100%,700px);
-
-  margin:20px auto;
-
-  box-shadow:0 0 35px #ff397d12;
-
-}
-
-.heart {
-
-  font-size:75px;
-
-  animation:beat 1.2s infinite;
-
-}
-
-@keyframes beat {
-
-  50% {transform:scale(1.2)}
-
-}
-
-.hidden {display:none}
-
-.reveal {
-
-  animation:appear 1s ease;
-
-}
-
-@keyframes appear {
-
-  from {opacity:0;transform:translateY(25px)}
-
-  to {opacity:1;transform:translateY(0)}
-
-}
-
-.divider {
-
-  width:100px;
-
-  height:2px;
-
-  background:#ff80ac;
-
-  margin:30px auto;
-
-  box-shadow:0 0 15px #ff80ac;
-
-}
-
-.gifts {
-
-  display:grid;
-
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-
-  gap:15px;
-
-  width:min(100%,700px);
-
-}
-
-.gift {
-
-  background:#5a092d;
-
-  border:1px solid #ff9fbd;
-
-  border-radius:20px;
-
-  padding:30px 10px;
-
-  cursor:pointer;
-
-  font-size:45px;
-
-  transition:.3s;
-
-}
-
-.gift:hover {transform:translateY(-8px)}
-
-.gift p {font-size:15px}
-
-.gallery {
-
-  display:grid;
-
-  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-
-  gap:12px;
-
-  margin-top:25px;
-
-}
-
-.gallery img {
-
-  width:100%;
-
-  height:220px;
-
-  object-fit:cover;
-
-  border-radius:15px;
-
-  border:2px solid #ff9cbe;
-
-}
-
-.timeline {
-
-  border-left:2px solid #ff80ac;
-
-  padding-left:25px;
-
-  text-align:left;
-
-  margin:25px auto;
-
-  max-width:500px;
-
-}
-
-.timeline div {margin:30px 0}
-
-.cake {font-size:100px}
-
-footer {
-
-  padding:60px 20px;
-
-  text-align:center;
-
-  background:#100009;
-
-}
-
-.floating {
-
-  position:fixed;
-
-  bottom:-30px;
-
-  pointer-events:none;
-
-  z-index:10;
-
-  animation:up 7s linear forwards;
-
-}
-
-@keyframes up {
-
-  to {transform:translateY(-110vh) rotate(360deg);opacity:0}
-
-}
-
-#letter {
-
-  white-space:pre-line;
-
-  text-align:left;
-
-}
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceren'ime... ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --splash-bg-1: #16060d;
+      --splash-bg-2: #3a0f22;
+      --rose-bg-1: #ffe8f0;
+      --rose-bg-2: #ffd0e2;
+      --rose-bg-3: #f9b8d0;
+      --ink: #381524;
+      --muted: #7a465c;
+      --accent: #c93b6b;
+      --accent-dark: #8f1d46;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --border: rgba(201, 59, 107, 0.22);
+      --shadow: 0 16px 40px rgba(92, 18, 46, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, var(--rose-bg-1), var(--rose-bg-2) 55%, var(--rose-bg-3));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Açılış Ekranı (Kilitli Zarf) */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #fff;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(196, 69, 118, 0.35), transparent 55%),
+        linear-gradient(165deg, var(--splash-bg-1), var(--splash-bg-2) 55%, #19070f);
+      transition: opacity 0.75s ease, visibility 0.75s ease;
+    }
+
+    #splashScreen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .seal-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 198, 218, 0.55);
+      background: radial-gradient(circle, rgba(168, 51, 95, 0.55), rgba(66, 15, 36, 0.7));
+      box-shadow: 0 0 36px rgba(226, 86, 138, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+      margin-bottom: 22px;
+    }
+
+    .splash-kicker {
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255, 224, 235, 0.8);
+      margin-bottom: 8px;
+    }
+
+    .splash-title {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(50px, 12vw, 76px);
+      line-height: 1.05;
+      color: #fff4f8;
+      text-shadow: 0 6px 26px rgba(255, 120, 170, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .splash-sub {
+      max-width: 390px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 235, 242, 0.86);
+      margin-bottom: 20px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 380px;
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 200, 220, 0.24);
+      backdrop-filter: blur(8px);
+      margin-bottom: 18px;
+    }
+
+    .lock-status {
+      font-size: 12.5px;
+      color: #ffd6e5;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cd-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 10px 4px;
+    }
+
+    .cd-num {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .cd-lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 220, 234, 0.72);
+    }
+
+    .unlock-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .unlock-input {
+      width: 124px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 210, 226, 0.35);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      text-align: center;
+      font-size: 16px;
+      letter-spacing: 0.35em;
+      outline: none;
+    }
+
+    .unlock-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #d84b7d, #93224c);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .unlock-feedback {
+      min-height: 18px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #ffc5d9;
+    }
+
+    .open-btn {
+      padding: 14px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 215, 229, 0.45);
+      background: linear-gradient(135deg, #b83364, #6e1637);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(184, 51, 100, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn.locked {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .open-btn.unlocked-glow {
+      animation: pulseGlow 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(255, 130, 178, 0.55); transform: scale(1); }
+      50% { box-shadow: 0 0 34px rgba(255, 165, 200, 0.95); transform: scale(1.03); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    .shake { animation: shake 0.3s ease; }
+
+    /* Dökülen Gül Yaprakları */
+    #petalsLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      width: 14px;
+      height: 20px;
+      border-radius: 70% 30% 70% 30%;
+      background: radial-gradient(circle at 30% 30%, #ff9ec0, #d84b7d);
+      opacity: 0.72;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translate3d(0, -40px, 0) rotate(0deg); }
+      100% { transform: translate3d(90px, 108vh, 0) rotate(420deg); }
+    }
+
+    /* Ana İçerik */
+    #mainSite {
+      position: relative;
+      z-index: 5;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 18px 90px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--accent-dark);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 34px 22px;
+      border-radius: 28px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .hero h1 {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(46px, 9vw, 72px);
+      color: var(--accent-dark);
+      line-height: 1.05;
+    }
+
+    .hero p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .live-counter {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 8px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 22px;
+      color: var(--accent);
+    }
+
+    .stat span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    section.block {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    section.block h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 26px;
+      color: var(--accent-dark);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    /* Zaman Çizelgesi */
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .tl-item {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+
+    .tl-date {
+      min-width: 106px;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    /* Galeri */
+    .gallery-wrap {
+      text-align: center;
+    }
+
+    .gallery-frame {
+      position: relative;
+      max-width: 520px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 3;
+      background: #ffe0ec;
+    }
+
+    .gallery-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      min-height: 22px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .gallery-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Ters Dönen Kartlar */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .flip-card {
+      perspective: 900px;
+      height: 150px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s ease;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 18px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .flip-front {
+      background: linear-gradient(145deg, #fff, #ffe3ee);
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .flip-back {
+      background: linear-gradient(145deg, #d84b7d, #8d1d46);
+      color: #fff;
+      transform: rotateY(180deg);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Aç Beni Zarfları */
+    .letters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .letter-btn {
+      width: 100%;
+      text-align: left;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .letter-body {
+      display: none;
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .letter-btn.open .letter-body {
+      display: block;
+    }
+
+    /* Pasta */
+    .cake-box {
+      text-align: center;
+    }
+
+    .cake-emoji {
+      font-size: 84px;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+
+    .cake-emoji:hover { transform: scale(1.08); }
+
+    /* Sürpriz Tıkla Gör */
+    .secret-box {
+      text-align: center;
+      padding: 28px 18px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 212, 229, 0.9));
+    }
+
+    .click-see-btn {
+      margin-top: 14px;
+      padding: 15px 34px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #c93b6b, #6f1538);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(139, 25, 68, 0.35);
+    }
+
+    /* Final */
+    .final-quote {
+      text-align: center;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: clamp(22px, 4.5vw, 32px);
+      color: var(--accent-dark);
+      line-height: 1.45;
+    }
+
+    /* Tam Ekran Evren Modalı */
+    #universeModal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: none;
+      background: #050510;
+      color: #fff;
+    }
+
+    #universeModal.active { display: block; }
+    #universeCanvas { width: 100%; height: 100%; display: block; }
+
+    .universe-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 20px 44px;
+      text-align: center;
+    }
+
+    .universe-close {
+      pointer-events: auto;
+      align-self: flex-end;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .universe-text h3 {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(42px, 9vw, 68px);
+      text-shadow: 0 0 28px rgba(255, 165, 225, 0.85);
+    }
+
+    .universe-text p {
+      max-width: 480px;
+      margin-top: 8px;
+      font-size: 15px;
+      color: rgba(245, 240, 255, 0.9);
+    }
+
+    @media (max-width: 600px) {
+      .live-counter { grid-template-columns: repeat(2, 1fr); }
+      .tl-item { flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+  </style>
 </head>
-
 <body>
+  <div id="petalsLayer" aria-hidden="true"></div>
 
-<!-- AÇILIŞ -->
-
-<section class="hero">
-
-  <div class="heart">❤️</div>
-
-  <p class="small">BUGÜN DÜNYANIN EN GÜZEL GÜNÜ</p>
-
-  <h1>Ceren'im...</h1>
-
-  <h2>İyi ki doğdun canım eşim! 🌹</h2>
-
-  <p>
-
-    Bu sayfa sıradan bir internet sitesi değil.
-
-    Bu sayfa benim sana olan sevgimin küçük bir parçası.
-
-    Bugün her şey senin için, sevgilim.
-
-  </p>
-
-  <button onclick="document.getElementById('welcome').scrollIntoView()">
-
-    Benim için hazır mısın? 💌
-
-  </button>
-
-</section>
-
-<!-- KARŞILAMA -->
-
-<section id="welcome">
-
-  <div class="card">
-
-    <div class="heart">💗</div>
-
-    <h2>Hoş geldin bir tanem</h2>
-
-    <p>
-
-      Canım Ceren'im...
-
-      Bugün senin doğum günün.
-
-      Ama aslında bugün benim de kutlama günüm.
-
-      Çünkü hayatımda senin gibi güzel bir insan olduğu
-
-      için kendimi dünyanın en şanslı insanı hissediyorum.
-
-      Sen benim sevgilim, hayat arkadaşım,
-
-      canım eşim ve en güzel hikâyemsin.
-
-      İyi ki doğdun aşkım.
-
-      İyi ki yollarımız kesişmiş.
-
+  <!-- Açılış Ekranı -->
+  <div id="splashScreen">
+    <div class="seal-ring">💌</div>
+    <div class="splash-kicker">Sadece Sana Ait Bir Hikâye</div>
+    <div class="splash-title">Ceren'ime...</div>
+    <p class="splash-sub">
+      Senin için kalbimden gelen küçük bir sürpriz hazırladım. Doğum günün olan 02.01 gece 00:00'da açılır.
     </p>
 
+    <div class="lock-card" id="lockCard">
+      <div class="lock-status" id="countdownStatus">02.01 00:00'a Kalan Süre</div>
+      <div class="countdown-grid">
+        <div class="cd-box"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl">Gün</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl">Saat</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl">Dakika</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl">Saniye</span></div>
+      </div>
+
+      <div class="unlock-row" id="unlockRow">
+        <input type="password" id="unlockInput" class="unlock-input" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" />
+        <button type="button" id="unlockBtn" class="unlock-btn">Aç</button>
+      </div>
+      <div class="unlock-feedback" id="unlockFeedback"></div>
+    </div>
+
+    <button type="button" id="openEnvelopeBtn" class="open-btn locked" disabled>🔒 00:00'ı Bekle</button>
   </div>
 
-</section>
-
-<!-- AŞK HİKÂYESİ -->
-
-<section>
-
-  <h2>Bizim Hikâyemiz 💍</h2>
-
-  <p>
-
-    Bazı insanlar hayatımıza gelir ve her şeyi değiştirir.
-
-    Sen benim hayatıma gelen en güzel değişikliksin.
-
-  </p>
-
-  <div class="card timeline">
-
-    <div>
-
-      <h3>❤️ İlk karşılaşmamız</h3>
-
-      <p>O gün belki de hayatımın en güzel hikâyesinin başladığını bilmiyordum.</p>
-
+  <!-- Ana Sayfa -->
+  <main id="mainSite">
+    <div class="topbar">
+      <span style="font-weight:600;color:var(--accent-dark);">🎂 02.01.2008 • Ceren'im</span>
+      <button type="button" class="pill-btn" id="musicToggleBtn">🎵 Müziği Başlat</button>
     </div>
 
-    <div>
+    <header class="hero">
+      <h1>İyi Ki Doğdun Ceren'im</h1>
+      <p>Tanıştığımız günden düğünümüze uzanan en güzel hikâyenin senin için hazırlanan sayfası.</p>
+      <div class="live-counter">
+        <div class="stat"><strong id="cntDays">0</strong><span>Gün</span></div>
+        <div class="stat"><strong id="cntHours">0</strong><span>Saat</span></div>
+        <div class="stat"><strong id="cntMins">0</strong><span>Dakika</span></div>
+        <div class="stat"><strong id="cntSecs">0</strong><span>Saniye</span></div>
+      </div>
+    </header>
 
-      <h3>💕 Birbirimize alışmamız</h3>
+    <section class="block">
+      <h2>Hikâyemizin Zaman Çizelgesi</h2>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">02.01.2008</div><div>🎂 Ceren'in doğum günü — Dünyamıza ışık düştü.</div></div>
+        <div class="tl-item"><div class="tl-date">16.02.2025</div><div>❤️ Tanışma — Kalplerimizin ilk kez aynı ritimde attığı gün.</div></div>
+        <div class="tl-item"><div class="tl-date">21.02.2025</div><div>💍 İsteme — Bir ömür boyu sürecek sözün ilk adımı.</div></div>
+        <div class="tl-item"><div class="tl-date">25.02.2025</div><div>💐 Nişan — Yüzüklerimizle mühürlenen mutluluğumuz.</div></div>
+        <div class="tl-item"><div class="tl-date">06.08.2026</div><div>🌹 Kına — En güzel heyecanlarımızdan biri.</div></div>
+        <div class="tl-item"><div class="tl-date">09.08.2026</div><div>👰🏻‍♀️ Düğün — Aynı yuvada, sonsuza dek "evet" dediğimiz gün.</div></div>
+      </div>
+    </section>
 
-      <p>Günler geçtikçe sen benim en güzel alışkanlığım oldun.</p>
+    <section class="block gallery-wrap">
+      <h2>Anılarımız</h2>
+      <div class="gallery-frame">
+        <img id="galleryImg" src="1000032633.jpeg" alt="Ceren ve Samet anısı" />
+      </div>
+      <p class="gallery-caption" id="galleryCaption"></p>
+      <div class="gallery-controls">
+        <button type="button" class="pill-btn" id="prevPhoto">← Önceki</button>
+        <button type="button" class="pill-btn" id="nextPhoto">Sonraki →</button>
+      </div>
+    </section>
 
+    <section class="block">
+      <h2>Seninle İlgili Sevdiğim Şeyler</h2>
+      <div class="flip-grid">
+        <div class="flip-card"><div class="flip-inner"><div class="flip-face flip-front">Gülüşün ✨</div><div class="flip-face flip-back">En yorgun günümü bile tek saniyede aydınlatıyor.</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-face flip-front">Gözlerin 💙</div><div class="flip-face flip-back">İçine baktığımda evimdeymişim gibi hissediyorum.</div></div></div>
+        <div class="flip-card"><div class="flip-inner"><div class="flip-face flip-front">Merhametin 🌸</div><div class="flip-face flip-back">Kalbinin güzelliği her şeyden daha değerli.</div></div></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Aç Beni Zarfları</h2>
+      <div class="letters-grid">
+        <button type="button" class="letter-btn"><strong>💌 Özlediğinde Aç</strong><div class="letter-body">Gözlerini kapat; bir sonraki sarılmamız zaten yolda.</div></button>
+        <button type="button" class="letter-btn"><strong>💌 Moralin Bozuksa Aç</strong><div class="letter-body">Ne olursa olsun yanında duran, seni her halinle seven bir eşin var.</div></button>
+        <button type="button" class="letter-btn"><strong>💌 Yeni Yaşında Aç</strong><div class="letter-body">Bu yeni yaşın sana sağlık, huzur ve kahkaha getirsin birtanem.</div></button>
+      </div>
+    </section>
+
+    <section class="block cake-box">
+      <h2>Doğum Günü Pastası</h2>
+      <div class="cake-emoji" id="cakeBtn" title="Pastaya tıkla">🎂</div>
+      <p id="cakeText" style="margin-top:10px;color:var(--muted);">Mumları üflemek için pastaya tıkla!</p>
+    </section>
+
+    <section class="block">
+      <div class="secret-box">
+        <h2>Küçük Bir Sürpriz</h2>
+        <p style="color:var(--muted);">Hazırsan aşağıya bas...</p>
+        <button type="button" class="click-see-btn" id="openUniverseBtn">Tıkla Gör</button>
+      </div>
+    </section>
+
+    <section class="block">
+      <p class="final-quote">"Ceren'im, bu sayfa bitti ama sana olan sevgim hiçbir zaman bitmeyecek." ❤️</p>
+    </section>
+  </main>
+
+  <!-- Tam Ekran Evren Modalı -->
+  <div id="universeModal" aria-hidden="true">
+    <canvas id="universeCanvas"></canvas>
+    <div class="universe-overlay">
+      <button type="button" class="universe-close" id="closeUniverseBtn">Kapat ✕</button>
+      <div class="universe-text">
+        <h3>Sonsuz Evrenim</h3>
+        <p>Sayısız yıldızın ve galaksinin içinde bile en parlak yerim sensin Ceren'im.</p>
+      </div>
     </div>
-
-    <div>
-
-      <h3>💍 Bir ömürlük sözümüz</h3>
-
-      <p>Artık sadece sevgilim değil, hayatımı paylaşacağım eşim oldun.</p>
-
-    </div>
-
-    <div>
-
-      <h3>♾️ Bundan sonrası</h3>
-
-      <p>Henüz yaşamadığımız binlerce güzel anı bizi bekliyor canım eşim.</p>
-
-    </div>
-
   </div>
 
-</section>
-
-<!-- GİZLİ SÜRPRİZLER -->
-
-<section>
-
-  <h2>Sana 3 Küçük Sürprizim Var 🎁</h2>
-
-  <p>
-
-    Bakalım hangi kutuda hangi mesaj seni bekliyor sevgilim?
-
-    Hepsini açmayı unutma!
-
-  </p>
-
-  <div class="gifts">
-
-    <div class="gift" onclick="gift(1)">
-
-      🎁
-
-      <p>Birinci sürpriz</p>
-
-    </div>
-
-    <div class="gift" onclick="gift(2)">
-
-      🎀
-
-      <p>İkinci sürpriz</p>
-
-    </div>
-
-    <div class="gift" onclick="gift(3)">
-
-      💝
-
-      <p>Üçüncü sürpriz</p>
-
-    </div>
-
-  </div>
-
-  <div class="card hidden" id="giftResult">
-
-    <h2 id="giftTitle"></h2>
-
-    <p id="giftText"></p>
-
-  </div>
-
-</section>
-
-<!-- FOTOĞRAFLAR -->
-
-<section>
-
-  <h2>En Güzel Anılarımız 📸</h2>
-
-  <p>
-
-    Birlikte çekildiğimiz her fotoğraf,
-
-    benim için saklamak istediğim bir ömür demek.
-
-  </p>
-
-  <div class="card">
-
-    <div class="gallery">
-
-      <img src="foto1.jpg" alt="Birlikte anımız">
-
-      <img src="foto2.jpg" alt="Birlikte anımız">
-
-      <img src="foto3.jpg" alt="Birlikte anımız">
-
-      <img src="foto4.jpg" alt="Birlikte anımız">
-
-    </div>
-
-    <p>
-
-      Her baktığımda yeniden gülümsediğim
-
-      nice anılarımız olsun canım eşim. ❤️
-
-    </p>
-
-  </div>
-
-</section>
-
-<!-- SORU -->
-
-<section>
-
-  <div class="card">
-
-    <h2>Sana Bir Sorum Var... 🥹</h2>
-
-    <div class="heart">💍</div>
-
-    <p>
-
-      Ceren'im, benimle birlikte daha nice doğum günlerini,
-
-      nice güzel sabahları ve nice hayalleri paylaşmaya
-
-      var mısın?
-
-    </p>
-
-    <button onclick="answer()">EVET, HER ZAMAN! ❤️</button>
-
-    <div id="answer" class="hidden">
-
-      <h2>O zaman sözleşme tamam! 🥰</h2>
-
-      <p>
-
-        Ben de sana söz veriyorum sevgilim.
-
-        Her yeni yaşında yanında olacağım.
-
-        Gülüşüne ortak, üzüntüne yoldaş olacağım.
-
-        Seni her geçen gün daha çok seveceğim.
-
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- PASTA -->
-
-<section>
-
-  <h2>Şimdi Bir Dilek Tut Aşkım 🎂</h2>
-
-  <div class="cake">🎂</div>
-
-  <p>
-
-    Gözlerini kapat, en güzel dileğini tut
-
-    ve pastanın mumlarını söndür.
-
-  </p>
-
-  <button onclick="blow()">Mumları Söndür 🕯️</button>
-
-  <div id="cakeResult" class="hidden">
-
-    <div class="heart">✨❤️✨</div>
-
-    <h2>Dileğin kabul olsun canım eşim!</h2>
-
-    <p>Benim en güzel dileğim zaten sensin. 💗</p>
-
-  </div>
-
-</section>
-
-<!-- MEKTUP -->
-
-<section>
-
-  <h2>Sana Söylemek İstediklerim 💌</h2>
-
-  <div class="card">
-
-    <div class="heart">💌</div>
-
-    <p>
-
-      Sevgilim, bazen insanın içinden geçenleri
-
-      anlatmaya kelimeler yetmez ya...
-
-      İşte sana olan sevgimi anlatırken
-
-      tam olarak böyle hissediyorum.
-
-    </p>
-
-    <button onclick="openLetter()">Mektubunu Aç 💗</button>
-
-    <div id="letter" class="hidden reveal">
-
-      <div class="divider"></div>
-
-      <h2>Canım Ceren'im...</h2>
-
-      <p>
-
-Güzel eşim, sevgilim, bir tanem...
-
-Bugün senin doğum günün ve ben bu özel günde
-
-sana kalbimden geçenleri anlatmak istiyorum.
-
-Hayatıma girdiğin günden beri birçok şey değişti.
-
-Artık geleceğe bakarken yalnızca kendimi değil,
-
-seni de düşünüyorum.
-
-Kuracağımız hayalleri, yaşayacağımız güzel günleri,
-
-birlikte güleceğimiz anları...
-
-Sen benim sadece eşim değilsin.
-
-Sen benim en yakın arkadaşım,
-
-dert ortağım, huzurum ve en güzel mutluluğumsun.
-
-Bazen seni ne kadar çok sevdiğimi anlatmak istiyorum
-
-ama hangi kelimeyi seçsem eksik kalıyor.
-
-Çünkü sen benim için birkaç güzel kelimeden
-
-çok daha fazlasısın.
-
-Canım eşim, yeni yaşında yüzünden gülümseme
-
-hiç eksik olmasın.
-
-Bütün hayallerin gerçek olsun.
-
-Hayat karşımıza ne çıkarırsa çıkarsın,
-
-biz birbirimizin elini hiç bırakmayalım.
-
-Seninle yaşlanmak, seninle yeni anılar biriktirmek,
-
-her sabah gözlerimi seninle aynı hayata açmak
-
-benim en güzel hayalim.
-
-İyi ki doğdun sevgilim.
-
-İyi ki benim Ceren'imsin.
-
-İyi ki benim eşimsin.
-
-Seni bugün dünden çok,
-
-yarın bugünden daha çok seveceğim.
-
-SENİ ÇOK SEVİYORUM CANIM EŞİM! ❤️
-
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- SON -->
-
-<section class="hero">
-
-  <div class="heart">♾️</div>
-
-  <h1>Seni Seviyorum Ceren'im</h1>
-
-  <p>
-
-    Bu sayfanın sonuna geldik ama
-
-    bizim hikâyemizin sonu hiç gelmesin.
-
-    Birlikte nice yaşlara,
-
-    nice mutluluklara,
-
-    nice güzel yıllara sevgilim.
-
-  </p>
-
-  <div class="divider"></div>
-
-  <h2>İyi ki doğdun, iyi ki benimlesin. ❤️</h2>
-
-  <p>Sen benim en güzel tesadüfüm değil,
-
-  en güzel gerçeğimsin.</p>
-
-  <div class="heart">❤️</div>
-
-</section>
-
-<footer>
-
-  <h2>Daima senin... 💍</h2>
-
-  <p>Bu site biricik eşim Ceren'e özel hazırlanmıştır.</p>
-
-  <p>Sevgiyle, sonsuza kadar... ❤️</p>
-
-</footer>
-
-<script>
-
-const messages = {
-
-  1: {
-
-    title:"Birinci sürpriz: ❤️",
-
-    text:"Sana her baktığımda iyi ki diyorum. İyi ki seni tanımışım, iyi ki hayatımı seninle birleştirmişim. Sen benim en güzel şansımsın."
-
-  },
-
-  2: {
-
-    title:"İkinci sürpriz: 💍",
-
-    text:"Bir gün değil, bir ömür seninle olmak istiyorum. En güzel yaşlarım seninle geçsin. Sen benim evim, huzurum ve hayatımsın."
-
-  },
-
-  3: {
-
-    title:"Üçüncü sürpriz: 💗",
-
-    text:"Sana dünyadaki bütün çiçekleri veremem belki ama her gün kalbimde açan en güzel çiçek sen olacaksın. Seni çok seviyorum!"
-
-  }
-
-};
-
-function gift(number) {
-
-  document.getElementById("giftTitle").innerText =
-
-    messages[number].title;
-
-  document.getElementById("giftText").innerText =
-
-    messages[number].text;
-
-  const result = document.getElementById("giftResult");
-
-  result.classList.remove("hidden");
-
-  result.classList.add("reveal");
-
-}
-
-function answer() {
-
-  document.getElementById("answer").classList.remove("hidden");
-
-}
-
-function blow() {
-
-  document.getElementById("cakeResult").classList.remove("hidden");
-
-  document.querySelector(".cake").innerText = "🎂✨";
-
-  for(let i=0;i<20;i++) createHeart();
-
-}
-
-function openLetter() {
-
-  document.getElementById("letter").classList.remove("hidden");
-
-}
-
-function createHeart() {
-
-  const el = document.createElement("div");
-
-  el.className = "floating";
-
-  el.innerText = ["❤️","💕","💗","✨","🌹"][
-
-    Math.floor(Math.random()*5)
-
-  ];
-
-  el.style.left = Math.random()*100+"vw";
-
-  el.style.fontSize = (15+Math.random()*25)+"px";
-
-  document.body.appendChild(el);
-
-  setTimeout(()=>el.remove(),7000);
-
-}
+  <script>
+    (function () {
+      const EARLY_CODE = "0215";
+      let isUnlocked = false;
+
+      function getNextJan2Midnight() {
+        const now = new Date();
+        let target = new Date(now.getFullYear(), 0, 2, 0, 0, 0, 0);
+        if (now >= target) {
+          target = new Date(now.getFullYear() + 1, 0, 2, 0, 0, 0, 0);
+        }
+        return target;
+      }
+
+      const lockTarget = getNextJan2Midnight();
+      const openBtn = document.getElementById("openEnvelopeBtn");
+      const statusEl = document.getElementById("countdownStatus");
+      const unlockInput = document.getElementById("unlockInput");
+      const unlockBtn = document.getElementById("unlockBtn");
+      const unlockFeedback = document.getElementById("unlockFeedback");
+      const unlockRow = document.getElementById("unlockRow");
+      const lockCard = document.getElementById("lockCard");
+
+      function unlockEnvelope(msg) {
+        isUnlocked = true;
+        openBtn.disabled = false;
+        openBtn.classList.remove("locked");
+        openBtn.classList.add("unlocked-glow");
+        openBtn.textContent = "Zarfı aç ❤️";
+        statusEl.textContent = msg || "Doğum günün kutlu olsun Ceren'im! 🎉";
+        if (unlockRow) unlockRow.style.display = "none";
+      }
+
+      function updateLockCountdown() {
+        if (isUnlocked) return;
+        const diff = lockTarget - new Date();
+        if (diff <= 0) {
+          unlockEnvelope("Saat 00:00 oldu! Doğum günün kutlu olsun Ceren'im 🎉");
+          return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff / 3600000) % 24);
+        const m = Math.floor((diff / 60000) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+      }
+
+      function checkCode() {
+        const val = (unlockInput.value || "").trim();
+        if (val === EARLY_CODE) {
+          unlockFeedback.textContent = "Şifre doğru ❤️ Zarfı açabilirsin.";
+          unlockEnvelope("Erken erişim açıldı! Doğum günün kutlu olsun Ceren'im 🎉");
+        } else {
+          unlockFeedback.textContent = "Şifre yanlış birtanem, tekrar dene.";
+          lockCard.classList.remove("shake");
+          void lockCard.offsetWidth;
+          lockCard.classList.add("shake");
+          unlockInput.value = "";
+          unlockInput.focus();
+        }
+      }
+
+      unlockBtn.addEventListener("click", checkCode);
+      unlockInput.addEventListener("keydown", (e) => { if (e.key === "Enter") checkCode(); });
+
+      // Yumuşak Web Audio piyano akoru
+      let audioCtx = null, musicTimer = null, isPlaying = false;
+      const musicBtn = document.getElementById("musicToggleBtn");
+
+      function playChord() {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const freqs = [261.63, 329.63, 392.0, 493.88];
+          const now = audioCtx.currentTime;
+          freqs.forEach((f, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(f, now + i * 0.12);
+            gain.gain.setValueAtTime(0.0001, now + i * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.025, now + i * 0.12 + 0.4);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 3.2);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now + i * 0.12);
+            osc.stop(now + i * 0.12 + 3.3);
+          });
+        } catch (_) {}
+      }
+
+      function toggleMusic() {
+        if (!isPlaying) {
+          playChord();
+          musicTimer = setInterval(playChord, 3600);
+          isPlaying = true;
+          musicBtn.textContent = "⏸ Müziği Durdur";
+        } else {
+          clearInterval(musicTimer);
+          isPlaying = false;
+          musicBtn.textContent = "🎵 Müziği Başlat";
+        }
+      }
+
+      musicBtn.addEventListener("click", toggleMusic);
+
+      openBtn.addEventListener("click", () => {
+        if (!isUnlocked) {
+          openBtn.classList.remove("shake");
+          void openBtn.offsetWidth;
+          openBtn.classList.add("shake");
+          unlockFeedback.textContent = "Sabret birtanem, 00:00'ı bekle veya şifre gir ❤️";
+          return;
+        }
+        document.getElementById("splashScreen").classList.add("hidden");
+        if (!isPlaying) toggleMusic();
+      });
+
+      // Gül yaprakları
+      const petalsLayer = document.getElementById("petalsLayer");
+      for (let i = 0; i < 24; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = (7 + Math.random() * 7) + "s";
+        p.style.animationDelay = (-Math.random() * 10) + "s";
+        petalsLayer.appendChild(p);
+      }
+
+      // Tanışma sayacı (16.02.2025)
+      const startDate = new Date(2025, 1, 16, 0, 0, 0);
+      function updateCounter() {
+        const diff = Math.max(0, Date.now() - startDate.getTime());
+        document.getElementById("cntDays").textContent = Math.floor(diff / 86400000);
+        document.getElementById("cntHours").textContent = Math.floor((diff / 3600000) % 24);
+        document.getElementById("cntMins").textContent = Math.floor((diff / 60000) % 60);
+        document.getElementById("cntSecs").textContent = Math.floor((diff / 1000) % 60);
+      }
+
+      // Galeri
+      const photos = [
+        { src: "1000032633.jpeg", caption: "" },
+        { src: "1000032942.jpeg", caption: "" },
+        { src: "1000034387.jpeg", caption: "" },
+        { src: "72996BA3-921A-443B-A72C-95981.jpeg", caption: "" },
+        { src: "975c9698-690f-49bc-a2e2-8095ae.jpeg", caption: "" },
+        { src: "IMG_0214.jpeg", caption: "" },
+        { src: "IMG_1133.jpeg", caption: "" },
+        { src: "IMG_4968.jpeg", caption: "" },
+        { src: "IMG_5593.jpeg", caption: "" },
+        { src: "IMG_5620.jpeg", caption: "" }
+      ];
+      const fallbackSvg = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="100%" height="100%" fill="#ffd6e7"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia,serif" font-size="36" fill="#8f1d46">Ceren &amp; Samet ❤️</text></svg>');
+      let photoIdx = 0;
+      const galleryImg = document.getElementById("galleryImg");
+      const galleryCaption = document.getElementById("galleryCaption");
+
+      function renderPhoto() {
+        const item = photos[photoIdx];
+        galleryImg.src = item.src;
+        galleryCaption.textContent = item.caption || "";
+      }
+
+      galleryImg.addEventListener("error", () => { galleryImg.src = fallbackSvg; });
+      document.getElementById("prevPhoto").addEventListener("click", () => {
+        photoIdx = (photoIdx - 1 + photos.length) % photos.length;
+        renderPhoto();
+      });
+      document.getElementById("nextPhoto").addEventListener("click", () => {
+        photoIdx = (photoIdx + 1) % photos.length;
+        renderPhoto();
+      });
+      renderPhoto();
+
+      // Kartlar & Zarflar & Pasta
+      document.querySelectorAll(".flip-card").forEach((c) => c.addEventListener("click", () => c.classList.toggle("flipped")));
+      document.querySelectorAll(".letter-btn").forEach((b) => b.addEventListener("click", () => b.classList.toggle("open")));
+
+      let blown = false;
+      document.getElementById("cakeBtn").addEventListener("click", (e) => {
+        blown = !blown;
+        e.currentTarget.textContent = blown ? "🎉" : "🎂";
+        document.getElementById("cakeText").textContent = blown ? "Dileğin kabul olsun Ceren'im! ❤️" : "Mumları üflemek için pastaya tıkla!";
+      });
+
+      // Evren Modalı
+      const modal = document.getElementById("universeModal");
+      const canvas = document.getElementById("universeCanvas");
+      const ctx = canvas.getContext("2d");
+      let stars = [], rafId = null;
+
+      function initStars() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        stars = Array.from({ length: 240 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.1 + 0.4,
+          s: Math.random() * 0.6 + 0.15,
+          a: Math.random()
+        }));
+      }
+
+      function drawUniverse() {
+        ctx.fillStyle = "rgba(5, 5, 18, 0.32)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        stars.forEach((st) => {
+          st.y -= st.s;
+          if (st.y < 0) { st.y = canvas.height; st.x = Math.random() * canvas.width; }
+          st.a += 0.03;
+          ctx.fillStyle = `rgba(255, 235, 248, ${0.45 + Math.sin(st.a) * 0.45})`;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        rafId = requestAnimationFrame(drawUniverse);
+      }
+
+      document.getElementById("openUniverseBtn").addEventListener("click", () => {
+        modal.classList.add("active");
+        initStars();
+        drawUniverse();
+      });
+
+      document.getElementById("closeUniverseBtn").addEventListener("click", () => {
+        modal.classList.remove("active");
+        cancelAnimationFrame(rafId);
+      });
+
+      window.addEventListener("resize", () => { if (modal.classList.contains("active")) initStars(); });
+
+      updateLockCountdown();
+      updateCounter();
+      setInterval(updateLockCountdown, 1000);
+      setInterval(updateCounter, 1000);
+    })();
+  </script>
+</body>
+</html>
